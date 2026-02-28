@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAVEUR — Fine Dining Restaurant</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+<style>
+  :root {
+    --burgundy:#7b1c2e;
+    --burgundy2:#9b2438;
+    --cream:#fdf8f0;
+    --warm:#f5ede0;
+    --gold:#d4a843;
+    --text:#2c1810;
+    --muted:#8a7060;
+    --border:#e8ddd0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--cream);color:var(--text);font-family:'Lato',sans-serif;overflow-x:hidden;}
+
+  /* NAV */
+  nav{background:rgba(255,248,240,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;padding:1rem 0;}
+  .brand{font-family:'Libre Baskerville',serif;font-size:2rem;font-weight:700;color:var(--burgundy);letter-spacing:4px;text-decoration:none;}
+  .nav-link{color:var(--text)!important;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s;font-weight:700;}
+  .nav-link:hover{color:var(--burgundy)!important;}
+  .btn-reserve{background:var(--burgundy);color:#fff!important;border-radius:4px;padding:0.6rem 1.8rem!important;font-weight:700;}
+  .btn-reserve:hover{background:var(--burgundy2)!important;color:#fff!important;}
+
+  /* HERO */
+  .hero{min-height:100vh;background:#1a0a08;display:flex;align-items:center;position:relative;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80') center/cover;opacity:0.35;}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right, rgba(26,10,8,0.97) 40%, rgba(26,10,8,0.3));}
+  .hero-content{position:relative;z-index:2;}
+  .hero-divider{width:60px;height:2px;background:var(--gold);margin:1.5rem 0;}
+  .hero-tag{color:var(--gold);font-size:0.8rem;letter-spacing:4px;text-transform:uppercase;font-weight:700;}
+  .hero h1{font-family:'Libre Baskerville',serif;font-size:clamp(3rem,7vw,6rem);color:#fff;line-height:1.1;font-weight:700;}
+  .hero h1 em{color:var(--gold);font-style:italic;}
+  .hero p{color:rgba(255,255,255,0.65);font-size:1rem;max-width:480px;line-height:1.9;font-weight:300;}
+  .btn-gold{background:var(--gold);color:#fff;border:none;padding:1rem 2.5rem;border-radius:4px;font-weight:700;font-size:0.88rem;letter-spacing:1px;text-decoration:none;display:inline-block;transition:all 0.3s;text-transform:uppercase;}
+  .btn-gold:hover{background:#e8b84f;color:#fff;transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,168,67,0.4);}
+  .btn-outline-cream{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.4);padding:0.9rem 2rem;border-radius:4px;font-weight:700;font-size:0.88rem;text-decoration:none;display:inline-block;transition:all 0.3s;margin-left:1rem;text-transform:uppercase;letter-spacing:1px;}
+  .btn-outline-cream:hover{border-color:#fff;background:rgba(255,255,255,0.08);color:#fff;}
+  .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(212,168,67,0.1);border:1px solid rgba(212,168,67,0.3);border-radius:4px;padding:0.5rem 1rem;color:var(--gold);font-size:0.78rem;margin-bottom:1.5rem;letter-spacing:1px;}
+
+  /* GOLD LINE */
+  .gold-bar{background:var(--burgundy);padding:1.2rem 0;text-align:center;}
+  .gold-bar span{color:rgba(255,255,255,0.7);font-size:0.82rem;letter-spacing:3px;text-transform:uppercase;}
+  .gold-bar span b{color:var(--gold);}
+
+  /* SECTION */
+  .section{padding:6rem 0;}
+  .section-tag{color:var(--gold);font-size:0.75rem;letter-spacing:4px;text-transform:uppercase;font-weight:700;}
+  .section-title{font-family:'Libre Baskerville',serif;font-size:2.8rem;color:var(--text);margin-top:0.3rem;}
+  .divider{width:50px;height:2px;background:var(--gold);margin:1rem 0 1.5rem;}
+
+  /* ABOUT */
+  .about-section{background:var(--warm);}
+  .about-img{width:100%;height:500px;object-fit:cover;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,0.15);}
+  .feature-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;}
+  .feature-icon{width:48px;height:48px;background:rgba(123,28,46,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .feature-icon i{color:var(--burgundy);font-size:1.2rem;}
+
+  /* MENU */
+  .menu-section{background:var(--cream);}
+  .menu-tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:3rem;gap:0;overflow-x:auto;}
+  .menu-tab{background:none;border:none;color:var(--muted);font-family:'Libre Baskerville',serif;font-size:1rem;padding:1rem 2rem;cursor:pointer;transition:all 0.3s;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;}
+  .menu-tab.active,.menu-tab:hover{color:var(--burgundy);border-bottom-color:var(--burgundy);}
+  .menu-item{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--border);}
+  .menu-img{width:90px;height:90px;object-fit:cover;border-radius:8px;flex-shrink:0;}
+  .menu-name{font-family:'Libre Baskerville',serif;font-size:1.05rem;color:var(--text);}
+  .menu-desc{color:var(--muted);font-size:0.85rem;margin-top:0.3rem;line-height:1.6;}
+  .menu-tags span{background:rgba(123,28,46,0.08);color:var(--burgundy);font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:4px;margin-right:0.3rem;font-weight:700;letter-spacing:0.5px;}
+  .menu-price{font-family:'Libre Baskerville',serif;font-size:1.2rem;color:var(--burgundy);font-weight:700;white-space:nowrap;}
+  .add-btn{background:var(--burgundy);color:#fff;border:none;border-radius:4px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;margin-top:0.5rem;}
+  .add-btn:hover{background:var(--burgundy2);transform:scale(1.05);}
+
+  /* GALLERY */
+  .gallery-section{background:var(--text);}
+  .gallery-img{width:100%;height:280px;object-fit:cover;display:block;transition:transform 0.5s;cursor:pointer;}
+  .gallery-wrap{overflow:hidden;}
+  .gallery-wrap:hover .gallery-img{transform:scale(1.05);}
+
+  /* RESERVATION */
+  .reservation-section{background:var(--burgundy);padding:6rem 0;}
+  .res-form{background:var(--cream);border-radius:8px;padding:3rem;}
+  .res-input{border:1px solid var(--border);border-radius:4px;padding:0.9rem 1.2rem;width:100%;font-size:0.9rem;outline:none;background:#fff;color:var(--text);transition:border-color 0.3s;}
+  .res-input:focus{border-color:var(--burgundy);}
+  .res-label{font-size:0.8rem;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.4rem;display:block;}
+  .res-btn{background:var(--burgundy);color:#fff;border:none;border-radius:4px;padding:1rem;width:100%;font-weight:700;font-size:0.92rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;}
+  .res-btn:hover{background:var(--burgundy2);}
+
+  /* TESTIMONIALS */
+  .testi-section{background:var(--warm);}
+  .testi-card{background:var(--cream);border-radius:4px;padding:2rem;border-left:4px solid var(--gold);}
+  .testi-stars{color:var(--gold);font-size:0.9rem;margin-bottom:1rem;}
+  .testi-text{color:var(--text);font-family:'Libre Baskerville',serif;font-style:italic;line-height:1.8;}
+  .testi-name{color:var(--burgundy);font-weight:700;font-size:0.88rem;margin-top:1.2rem;}
+
+  /* CONTACT */
+  .contact-section{background:var(--cream);}
+  .form-control{border:1px solid var(--border)!important;border-radius:4px!important;padding:0.9rem 1.2rem!important;background:#fff!important;color:var(--text)!important;}
+  .form-control:focus{border-color:var(--burgundy)!important;box-shadow:none!important;}
+
+  /* FOOTER */
+  footer{background:var(--text);color:rgba(255,255,255,0.65);padding:4rem 0 2rem;}
+  .footer-brand{font-family:'Libre Baskerville',serif;font-size:2rem;color:#fff;letter-spacing:4px;}
+  .footer-link{color:rgba(255,255,255,0.55);text-decoration:none;display:block;margin-bottom:0.5rem;font-size:0.87rem;transition:color 0.3s;}
+  .footer-link:hover{color:var(--gold);}
+  .footer-heading{color:#fff;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:1.2rem;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);margin-top:3rem;padding-top:2rem;font-size:0.82rem;}
+
+  /* TOAST */
+  .toast-msg{position:fixed;bottom:2rem;right:2rem;z-index:9999;background:var(--burgundy);color:#fff;padding:1rem 2rem;border-radius:4px;font-weight:700;display:none;font-size:0.9rem;box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="brand" href="#">SAVEUR</a>
+    <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="bi bi-list fs-3"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-2">
+        <li><a class="nav-link" href="#">Home</a></li>
+        <li><a class="nav-link" href="#about">Our Story</a></li>
+        <li><a class="nav-link" href="#menu">Menu</a></li>
+        <li><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="#reservation" class="nav-link btn-reserve">Reserve a Table</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="hero-badge"><i class="bi bi-star-fill me-1"></i> Michelin Star Restaurant · Since 1995</div>
+        <p class="hero-tag">Fine Dining Experience</p>
+        <div class="hero-divider"></div>
+        <h1>Where <em>Passion</em><br>Meets Plate</h1>
+        <p class="mt-3">Experience culinary artistry in every dish. We craft unforgettable dining moments using the finest seasonal ingredients from local farms and artisan producers.</p>
+        <div class="mt-4">
+          <a href="#reservation" class="btn-gold">Reserve a Table</a>
+          <a href="#menu" class="btn-outline-cream">View Menu</a>
+        </div>
+        <div class="mt-5 d-flex gap-4 flex-wrap">
+          <div><h4 style="font-family:'Libre Baskerville',serif;color:var(--gold);font-size:2rem;">3★</h4><p style="color:rgba(255,255,255,0.5);font-size:0.8rem;letter-spacing:1px;">Michelin Stars</p></div>
+          <div><h4 style="font-family:'Libre Baskerville',serif;color:var(--gold);font-size:2rem;">30yr</h4><p style="color:rgba(255,255,255,0.5);font-size:0.8rem;letter-spacing:1px;">Of Excellence</p></div>
+          <div><h4 style="font-family:'Libre Baskerville',serif;color:var(--gold);font-size:2rem;">50K+</h4><p style="color:rgba(255,255,255,0.5);font-size:0.8rem;letter-spacing:1px;">Guests Served</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOLD BAR -->
+<div class="gold-bar">
+  <span>Open <b>Tuesday – Sunday</b> · Lunch: 12PM – 3PM · Dinner: 6PM – 11PM · Reservations: <b>+1 (212) 555-0192</b></span>
+</div>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80" alt="Chef" class="about-img">
+      </div>
+      <div class="col-lg-6">
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">A Legacy of<br>Culinary Excellence</h2>
+        <div class="divider"></div>
+        <p style="color:var(--muted);line-height:1.9;font-size:0.95rem;">Founded in 1995 by Chef François Leclair, SAVEUR has stood as a beacon of fine French-inspired cuisine. Our philosophy is simple: respect the ingredient, honor the craft, and create memories at every table.</p>
+        <div class="mt-4">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="bi bi-award"></i></div>
+            <div><h6 style="color:var(--text);font-weight:700;">Award-Winning Cuisine</h6><p style="color:var(--muted);font-size:0.87rem;">Three Michelin stars and James Beard Award for Outstanding Restaurant.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="bi bi-flower1"></i></div>
+            <div><h6 style="color:var(--text);font-weight:700;">Farm-to-Table Philosophy</h6><p style="color:var(--muted);font-size:0.87rem;">We source 90% of our ingredients from local, sustainable farms.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="bi bi-people"></i></div>
+            <div><h6 style="color:var(--text);font-weight:700;">Intimate Atmosphere</h6><p style="color:var(--muted);font-size:0.87rem;">Limited seating for 40 guests ensures a truly personal dining experience.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-tag">Culinary Offerings</p>
+      <h2 class="section-title">Our Menu</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="showMenu('starters',this)">Starters</button>
+      <button class="menu-tab" onclick="showMenu('mains',this)">Main Courses</button>
+      <button class="menu-tab" onclick="showMenu('desserts',this)">Desserts</button>
+      <button class="menu-tab" onclick="showMenu('drinks',this)">Beverages</button>
+    </div>
+    <div class="row g-4" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container-fluid p-0">
+    <div class="row g-1">
+      <div class="col-md-4 col-6"><div class="gallery-wrap"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" class="gallery-img"></div></div>
+      <div class="col-md-4 col-6"><div class="gallery-wrap"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" class="gallery-img"></div></div>
+      <div class="col-md-4 col-6"><div class="gallery-wrap"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" class="gallery-img"></div></div>
+      <div class="col-md-4 col-6"><div class="gallery-wrap"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80" class="gallery-img"></div></div>
+      <div class="col-md-4 col-6"><div class="gallery-wrap"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" class="gallery-img"></div></div>
+      <div class="col-md-4 col-6"><div class="gallery-wrap"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" class="gallery-img"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation-section" id="reservation">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <p style="color:rgba(255,255,255,0.5);font-size:0.8rem;letter-spacing:4px;text-transform:uppercase;">Reservations</p>
+        <h2 style="font-family:'Libre Baskerville',serif;font-size:3rem;color:#fff;margin:0.5rem 0;">Book Your Table</h2>
+        <div style="width:50px;height:2px;background:var(--gold);margin:1rem 0 1.5rem;"></div>
+        <p style="color:rgba(255,255,255,0.65);line-height:1.9;">Reserve your intimate dining experience at SAVEUR. We recommend booking 2-3 weeks in advance, especially for weekends.</p>
+        <div class="mt-4">
+          <div class="d-flex gap-3 mb-3 align-items-center">
+            <i class="bi bi-telephone" style="color:var(--gold);font-size:1.3rem;"></i>
+            <div><p style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin:0;letter-spacing:1px;">PHONE</p><p style="color:#fff;margin:0;">+1 (212) 555-0192</p></div>
+          </div>
+          <div class="d-flex gap-3 mb-3 align-items-center">
+            <i class="bi bi-envelope" style="color:var(--gold);font-size:1.3rem;"></i>
+            <div><p style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin:0;letter-spacing:1px;">EMAIL</p><p style="color:#fff;margin:0;">reservations@saveur.com</p></div>
+          </div>
+          <div class="d-flex gap-3 align-items-center">
+            <i class="bi bi-geo-alt" style="color:var(--gold);font-size:1.3rem;"></i>
+            <div><p style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin:0;letter-spacing:1px;">ADDRESS</p><p style="color:#fff;margin:0;">42 Rue Gastronomique, NY 10013</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="res-form">
+          <h5 style="font-family:'Libre Baskerville',serif;font-size:1.5rem;color:var(--text);margin-bottom:1.5rem;">Make a Reservation</h5>
+          <form onsubmit="makeReservation(event)">
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="res-label">Full Name</label><input type="text" class="res-input" placeholder="François Leclair" required></div>
+              <div class="col-sm-6"><label class="res-label">Phone</label><input type="tel" class="res-input" placeholder="+1 (212) 555-0000"></div>
+              <div class="col-12"><label class="res-label">Email</label><input type="email" class="res-input" placeholder="you@example.com" required></div>
+              <div class="col-sm-4"><label class="res-label">Date</label><input type="date" class="res-input" required></div>
+              <div class="col-sm-4"><label class="res-label">Time</label>
+                <select class="res-input">
+                  <option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option>
+                  <option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option>
+                </select>
+              </div>
+              <div class="col-sm-4"><label class="res-label">Guests</label>
+                <select class="res-input"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
+              </div>
+              <div class="col-12"><label class="res-label">Special Requests</label><textarea class="res-input" rows="3" placeholder="Dietary restrictions, special occasions, seating preferences..."></textarea></div>
+              <div class="col-12"><button type="submit" class="res-btn">Confirm Reservation <i class="bi bi-check2 ms-2"></i></button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-tag">Reviews</p>
+      <h2 class="section-title">Guest Experiences</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"An extraordinary evening. Every dish was a masterpiece — the truffle risotto alone was worth the journey from Paris."</p><p class="testi-name">— Antoine Dubois, Food Critic</p></div></div>
+      <div class="col-lg-4"><div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"We celebrated our anniversary here and it was unforgettable. The service, ambiance, and food were all absolutely flawless."</p><p class="testi-name">— Sarah & James Morton</p></div></div>
+      <div class="col-lg-4"><div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Saveur is not just a restaurant, it's an experience. Chef Leclair's passion is evident in every single bite."</p><p class="testi-name">— NYT Dining Section</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-tag">Get In Touch</p>
+      <h2 class="section-title">Contact Us</h2>
+    </div>
+    <div class="row g-5 justify-content-center">
+      <div class="col-lg-8">
+        <form onsubmit="sendMsg(event)">
+          <div class="row g-3">
+            <div class="col-sm-6"><label class="form-label" style="color:var(--muted);font-size:0.8rem;">Your Name</label><input type="text" class="form-control" placeholder="Jane Doe" required></div>
+            <div class="col-sm-6"><label class="form-label" style="color:var(--muted);font-size:0.8rem;">Email Address</label><input type="email" class="form-control" placeholder="jane@example.com" required></div>
+            <div class="col-12"><label class="form-label" style="color:var(--muted);font-size:0.8rem;">Subject</label>
+              <select class="form-control"><option>General Inquiry</option><option>Private Events</option><option>Press & Media</option><option>Catering</option></select>
+            </div>
+            <div class="col-12"><label class="form-label" style="color:var(--muted);font-size:0.8rem;">Message</label><textarea class="form-control" rows="5" placeholder="Write your message..." required></textarea></div>
+            <div class="col-12 text-center"><button type="submit" class="btn-gold" style="font-size:0.9rem;">Send Message <i class="bi bi-arrow-right ms-2"></i></button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">SAVEUR</div>
+        <p style="margin-top:1rem;font-size:0.88rem;line-height:1.9;">Fine dining at its most exquisite. A culinary journey crafted with passion, precision, and respect for the finest ingredients.</p>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Navigate</p>
+        <a href="#" class="footer-link">Home</a>
+        <a href="#about" class="footer-link">Our Story</a>
+        <a href="#menu" class="footer-link">Menu</a>
+        <a href="#gallery" class="footer-link">Gallery</a>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p class="footer-heading">Visit Us</p>
+        <p style="font-size:0.87rem;line-height:1.8;">42 Rue Gastronomique<br>New York, NY 10013</p>
+        <p style="font-size:0.87rem;margin-top:0.5rem;">Tue–Sun<br>12PM–3PM · 6PM–11PM</p>
+      </div>
+      <div class="col-lg-4">
+        <p class="footer-heading">Follow Our Journey</p>
+        <div style="display:flex;gap:0.8rem;margin-bottom:1.5rem;">
+          <a href="#" style="width:40px;height:40px;background:rgba(255,255,255,0.08);border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);text-decoration:none;transition:all 0.3s;font-size:1.1rem;" onmouseover="this.style.background='var(--burgundy)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.color='rgba(255,255,255,0.6)'"><i class="bi bi-instagram"></i></a>
+          <a href="#" style="width:40px;height:40px;background:rgba(255,255,255,0.08);border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='var(--burgundy)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.color='rgba(255,255,255,0.6)'"><i class="bi bi-facebook"></i></a>
+          <a href="#" style="width:40px;height:40px;background:rgba(255,255,255,0.08);border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='var(--burgundy)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.color='rgba(255,255,255,0.6)'"><i class="bi bi-twitter-x"></i></a>
+        </div>
+        <p class="footer-heading">Newsletter</p>
+        <div style="display:flex;gap:0.5rem;">
+          <input type="email" placeholder="Your email" style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:0.7rem 1rem;color:#fff;outline:none;font-size:0.85rem;">
+          <button onclick="showToast('✓ Subscribed!')" style="background:var(--burgundy);color:#fff;border:none;border-radius:4px;padding:0.7rem 1.2rem;font-weight:700;cursor:pointer;">Go</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+      <span>© 2025 SAVEUR Restaurant. All rights reserved.</span>
+      <span>Privacy · Terms · Accessibility</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-msg" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+const menuData = {
+  starters: [
+    {name:"Truffle Velouté",desc:"Silky cream soup with black truffle, foie gras mousse, chives",tags:["Signature","Gluten-Free"],price:"$28",img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=200&q=80"},
+    {name:"Tuna Tataki",desc:"Seared rare tuna, ponzu gel, avocado purée, sesame tuile",tags:["Seasonal"],price:"$32",img:"https://i.pinimg.com/736x/2a/a0/ea/2aa0eac12d4de0a40fa9aa39dd74c757.jpg"},
+    {name:"Burrata Salad",desc:"Imported buffalo burrata, heirloom tomato, basil oil, sea salt",tags:["Vegetarian"],price:"$24",img:"https://images.unsplash.com/photo-1551248429-40975aa4de74?w=200&q=80"},
+  ],
+  mains: [
+    {name:"Wagyu Beef Tenderloin",desc:"A5 Wagyu, bone marrow jus, truffle potato, wilted spinach",tags:["Chef's Choice"],price:"$85",img:"https://images.unsplash.com/photo-1558030006-450675393462?w=200&q=80"},
+    {name:"Dover Sole Meunière",desc:"Whole dover sole, brown butter, capers, lemon, parsley",tags:["Classic"],price:"$68",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200&q=80"},
+    {name:"Wild Mushroom Risotto",desc:"Arborio, porcini, parmesan, truffle oil, microgreens",tags:["Vegetarian"],price:"$42",img:"https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=200&q=80"},
+  ],
+  desserts: [
+    {name:"Chocolate Soufflé",desc:"Dark 72% chocolate, vanilla crème anglaise, gold leaf",tags:["Must Try"],price:"$22",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&q=80"},
+    {name:"Crème Brûlée",desc:"Classic vanilla bean custard, caramelized sugar, berries",tags:["Classic"],price:"$18",img:"https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=200&q=80"},
+    {name:"Mango Sorbet",desc:"Alphonso mango, yuzu curd, coconut snow, passion fruit",tags:["Vegan","Seasonal"],price:"$16",img:"https://images.unsplash.com/photo-1557142046-c704a3adf364?w=200&q=80"},
+  ],
+  drinks: [
+    {name:"Château Margaux 2016",desc:"Premier Grand Cru Classé, Margaux, Bordeaux, France",tags:["Wine"],price:"$320",img:"https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=200&q=80"},
+    {name:"Signature Negroni",desc:"Roku gin, Campari, Carpano Antica, orange expression",tags:["Cocktail"],price:"$22",img:"https://images.unsplash.com/photo-1536935338788-846bb9981813?w=200&q=80"},
+    {name:"Fresh Pressed Juices",desc:"Seasonal cold-pressed juices, garden herb infusions, sparkling water",tags:["Non-Alcoholic"],price:"$14",img:"https://images.unsplash.com/photo-1600718374662-0483d2b9da44?w=200&q=80"},
+  ]
+};
+
+let orders = [];
+function showMenu(cat, el) {
+  document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const items = menuData[cat];
+  document.getElementById('menuGrid').innerHTML = items.map((item,i) => `
+    <div class="col-md-4">
+      <div class="menu-item" style="flex-direction:column;border:1px solid var(--border);border-radius:8px;padding:1.5rem;gap:1rem;">
+        <img src="${item.img}" style="width:100%;height:180px;object-fit:cover;border-radius:6px;">
+        <div>
+          <div class="menu-tags">${item.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+          <div class="menu-name mt-2">${item.name}</div>
+          <div class="menu-desc">${item.desc}</div>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <span class="menu-price">${item.price}</span>
+            <button class="add-btn" onclick="addOrder('${item.name}','${item.price}')"><i class="bi bi-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addOrder(name, price) {
+  orders.push({name,price});
+  showToast(`✓ ${name} added to your order!`);
+}
+
+function makeReservation(e) { e.preventDefault(); showToast('✓ Reservation confirmed! See you soon at SAVEUR.'); e.target.reset(); }
+function sendMsg(e) { e.preventDefault(); showToast('✉️ Message received! We will respond within 24 hours.'); e.target.reset(); }
+function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',3500); }
+
+showMenu('starters', document.querySelector('.menu-tab'));
+</script>
+</body>
+</html>
